@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rider Portfolio | Life on Two Wheels</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary: #e63946;
+            --dark-nav: #111111;
+            --dark-section: #0b0c10;
+            --light-bg: #f8f9fa;
+            --text-light: #ffffff;
+            --text-dark: #1d3557;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION BAR --- */
+        nav {
+            background-color: var(--dark-nav);
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 2000; /* Ditinggikan agar selalu di atas */
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .logo { font-weight: bold; font-size: 1.5rem; letter-spacing: 2px; color: var(--primary); }
+        
+        .nav-links { display: flex; list-style: none; gap: 25px; margin: 0; }
+        .nav-links a { 
+            text-decoration: none; 
+            color: white; 
+            font-weight: 500; 
+            text-transform: uppercase; 
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* --- HAMBURGER MENU (DIPERBAIKI) --- */
+        .burger-menu {
+            display: none;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .burger-menu { display: block; z-index: 2001; }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%; /* Sembunyikan */
+                width: 100%;
+                height: 100vh;
+                background-color: var(--dark-nav);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 30px;
+                transition: 0.5s ease;
+                z-index: 1999;
+            }
+
+            .nav-links.active { right: 0; } /* Munculkan */
+            
+            .nav-links a { font-size: 1.5rem; }
+        }
+
+        /* --- HERO SECTION --- */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('gambar 2.jpeg') center/cover no-repeat;
+            filter: blur(15px);
+            opacity: 0.7;
+            z-index: -1;
+        }
+
+        .profile-circle {
+            width: 180px;
+            height: 180px;
+            border: 6px solid var(--primary);
+            border-radius: 50%;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .profile-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            color: white;
+            text-shadow: 2px 4px 15px rgba(0,0,0,0.8);
+        }
+
+        /* TYPING ANIMATION STYLES (DIPERBAIKI AGAR TIDAK HANCUR) */
+        .animated-text-container {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            color: white;
+            font-weight: bold;
+            background: var(--primary);
+            padding: 10px 20px;
+            border-radius: 5px;
+            min-height: 45px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        #animatedText::after {
+            content: "|";
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* --- MOTOR ANIMATION --- */
+        .road-container {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 50px;
+            background: #111;
+            z-index: 1000;
+        }
+        .motor-animation {
+            position: absolute;
+            bottom: 10px;
+            left: -100px;
+            animation: move 10s linear infinite;
+        }
+        .motor-animation i { font-size: 30px; color: var(--primary); }
+        @keyframes move { 0% { left: -100px; } 100% { left: 110%; } }
+
+        /* --- SECTION CONTENT --- */
+        .container { max-width: 1100px; margin: auto; padding: 80px 20px; text-align: center; }
+        
+        #specs { background: var(--dark-section); color: white; }
+        
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .spec-card {
+            background: #1a1a1a;
+            padding: 25px;
+            border-left: 5px solid var(--primary);
+            text-align: left;
+        }
+
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
+        .gallery-item { height: 350px; border-radius: 10px; overflow: hidden; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        footer { background: #000; color: white; padding: 60px 20px; text-align: center; border-top: 3px solid var(--primary); }
+        .social-container { display: flex; justify-content: center; gap: 30px; margin: 20px 0; }
+        .social-icon { font-size: 2.5rem; color: white; text-decoration: none; transition: 0.3s; }
+        .social-icon:hover { color: var(--primary); transform: translateY(-5px); }
+
+        /* Responsivitas HP */
+        @media (max-width: 480px) {
+            header h1 { font-size: 2.5rem; }
+            .animated-text-container { font-size: 0.9rem; }
+            .profile-circle { width: 150px; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">BUYA.ID</div>
+        <div class="burger-menu" id="burger">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#" onclick="closeMenu()">Home</a></li>
+            <li><a href="#specs" onclick="closeMenu()">Machine</a></li>
+            <li><a href="#gallery" onclick="closeMenu()">Gallery</a></li>
+            <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="profile-circle">
+            <img src="WhatsApp Image 2025-12-30 at 13.37.35.jpeg" alt="Profil">
+        </div>
+        <h1>STAY RAD</h1>
+        <div class="animated-text-container">
+            <span id="animatedText"></span>
+        </div>
+    </header>
+
+    <div class="road-container">
+        <div class="motor-animation">
+            <i class="fa-solid fa-motorcycle"></i>
+        </div>
+    </div>
+
+    <section id="specs">
+        <div class="container">
+            <h2 style="border-bottom: 3px solid var(--primary); display: inline-block; padding-bottom: 10px;">THE MACHINE</h2>
+            <div class="specs-grid">
+                <div class="spec-card"><h4>Engine</h4><p>110cc - 125cc PGM-FI</p></div>
+                <div class="spec-card"><h4>Type</h4><p>Automatic Commuter</p></div>
+                <div class="spec-card"><h4>Style</h4><p>Night Ride Look</p></div>
+                <div class="spec-card"><h4>Fav Route</h4><p>Lembang & City Lights</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="container">
+        <h2 style="border-bottom: 3px solid var(--primary); display: inline-block; padding-bottom: 10px; margin-bottom: 40px;">MY GALLERY</h2>
+        <div class="gallery">
+            <div class="gallery-item"><img src="gambar 1.jpeg"></div>
+            <div class="gallery-item"><img src="gambar 2.jpeg"></div>
+            <div class="gallery-item"><img src="gambar 3.jpeg"></div>
+            <div class="gallery-item"><img src="gambar 4.jpeg"></div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2>CONNECT WITH ME</h2>
+        <div class="social-container">
+            <a href="https://wa.me/6282225665447" class="social-icon" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://instagram.com/buya_maw28" class="social-icon" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://tiktok.com/@Buya Maw" class="social-icon" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+        <p>&copy; 2025 Rider Portfolio</p>
+    </footer>
+
+    <script>
+        // Logika Burger Menu yang lebih kokoh
+        const burger = document.getElementById('burger');
+        const navLinks = document.getElementById('navLinks');
+
+        burger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // Ganti ikon bars ke X saat terbuka
+            const icon = burger.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        function closeMenu() {
+            navLinks.classList.remove('active');
+            const icon = burger.querySelector('i');
+            icon.classList.add('fa-bars');
+            icon.classList.remove('fa-times');
+        }
+
+        // Typing Animation
+        const textElement = document.getElementById('animatedText');
+        const phrases = [
+            "Saya pecinta motor.",
+            "Saya pecinta kopi."
+        ];
+        let pIdx = 0;
+        let cIdx = 0;
+        let isDel = false;
+
+        function type() {
+            const current = phrases[pIdx];
+            if (isDel) {
+                textElement.textContent = current.substring(0, cIdx - 1);
+                cIdx--;
+            } else {
+                textElement.textContent = current.substring(0, cIdx + 1);
+                cIdx++;
+            }
+
+            let speed = isDel ? 50 : 100;
+
+            if (!isDel && cIdx === current.length) {
+                speed = 2000;
+                isDel = true;
+            } else if (isDel && cIdx === 0) {
+                isDel = false;
+                pIdx = (pIdx + 1) % phrases.length;
+                speed = 500;
+            }
+            setTimeout(type, speed);
+        }
+        type();
+    </script>
+</body>
+</html>
